@@ -249,6 +249,14 @@
   .link.calc .arrow { color: var(--up); }
   .event svg { flex: none; width: 18px; height: 18px; color: var(--orange-1); }
 
+  /* 按壓反饋：下沉回彈＋波紋（震動在 script） */
+  .link, .event a { position: relative; touch-action: manipulation; -webkit-touch-callout: none; transition: scale .45s cubic-bezier(.2,2.2,.4,1), filter .25s; }
+  .link.press, .event a.press { scale: .94; filter: brightness(.9); transition: scale .07s ease-out, filter .07s; }
+  .rip { position: absolute; inset: 0; border-radius: inherit; overflow: hidden; pointer-events: none; }
+  .rip::before { content: ""; position: absolute; left: var(--x); top: var(--y); width: 24px; height: 24px; margin: -12px; border-radius: 50%; background: currentColor; opacity: .3; animation: rip .55s ease-out forwards; }
+  @keyframes rip { to { transform: scale(34); opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .link.press, .event a.press { scale: 1; } .rip { display: none; } }
+
   .link.disabled { opacity: .5; pointer-events: none; box-shadow: none; }
 
   footer {
@@ -281,7 +289,7 @@
     <!-- 想換成照片：把 avatar.jpg 放在同一資料夾，把下面的「育」換成 <img src="avatar.jpg" alt="阿育"> -->
     <div class="avatar">育</div>
     <h1>阿育</h1>
-    <p>美股・加密貨幣・派卡</p>
+    <p>台股・美股・加密貨幣・派卡</p>
   </section>
 
   <div class="links">
@@ -651,6 +659,29 @@
     if (!reduced) requestAnimationFrame(draw);
   }
   requestAnimationFrame(draw);
+})();
+
+// ---------- 按壓反饋：下沉、波紋、震動（震動僅支援的手機，多為 Android） ----------
+(() => {
+  const buzz = p => { try { navigator.vibrate?.(p); } catch (e) {} };
+  document.querySelectorAll('.link, .event a').forEach(a => {
+    let t0 = 0;
+    const off = () => setTimeout(() => a.classList.remove('press'), Math.max(0, 110 - (performance.now() - t0)));
+    a.addEventListener('pointerdown', e => {
+      if (e.button) return;
+      t0 = performance.now();
+      a.classList.add('press');
+      const r = a.getBoundingClientRect(), w = document.createElement('b');
+      w.className = 'rip';
+      w.style.setProperty('--x', e.clientX - r.left + 'px');
+      w.style.setProperty('--y', e.clientY - r.top + 'px');
+      a.append(w);
+      setTimeout(() => w.remove(), 600);
+    });
+    ['pointerup', 'pointercancel', 'pointerleave'].forEach(n => a.addEventListener(n, off));
+    a.addEventListener('click', () => buzz(18));
+  });
+  document.getElementById('chart').addEventListener('click', () => buzz(10));
 })();
 </script>
 </body>
