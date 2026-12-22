@@ -178,17 +178,17 @@
     overflow: hidden;
     padding: 22px 18px;
     border: none;
-    background: linear-gradient(135deg, var(--orange-1), var(--orange-2));
-    color: #fff;
-    box-shadow: 0 8px 24px rgba(255,106,31,.32);
+    background: linear-gradient(135deg, #FFE6CC, #FFCB9A);
+    color: #6B2E00;
+    box-shadow: 0 6px 18px rgba(255,160,64,.22);
   }
   .link.feature .title { font-size: 19px; font-weight: 700; }
-  .link.feature .sub { color: rgba(255,255,255,.9); font-size: 14px; }
-  .link.feature .arrow { color: #fff; }
+  .link.feature .sub { color: #7F3D0A; font-size: 14px; }
+  .link.feature .arrow { color: #B84A00; }
   .link.feature .arrow svg { width: 22px; height: 22px; animation: nudge 1.6s ease-in-out infinite; }
-  .link.feature .icon { width: 48px; height: 48px; border-radius: 14px; background: rgba(255,255,255,.22); color: #fff; }
+  .link.feature .icon { width: 48px; height: 48px; border-radius: 14px; background: #fff; color: #D9580F; }
   .link.feature .icon svg { width: 26px; height: 26px; }
-  .link.feature .badge { background: #fff; color: var(--orange-2); }
+  .link.feature .badge { background: #B84A00; color: #fff; }
   .link.feature::after {
     content: ""; position: absolute; top: 0; bottom: 0; left: -60%; width: 45%;
     background: linear-gradient(100deg, transparent, rgba(255,255,255,.45), transparent);
@@ -204,29 +204,50 @@
   .link.club {
     border: 2px solid transparent;
     background:
-      linear-gradient(var(--club-bg), var(--club-bg)) padding-box,
-      conic-gradient(from var(--a), var(--club), var(--club-soft), var(--club) 35%, #fff 50%, var(--club) 65%, var(--club-soft), var(--club)) border-box;
-    animation: rise .55s cubic-bezier(.2,.8,.2,1) .08s both, spin 4s linear infinite;
+      linear-gradient(135deg, #04B34C, #00702F) padding-box,
+      conic-gradient(from var(--a), #06C755, #D8FF5E 12%, #fff 20%, #06C755 34%, #06C755 50%, #D8FF5E 62%, #fff 70%, #06C755 84%) border-box;
+    border-width: 3px;
+    animation: rise .55s cubic-bezier(.2,.8,.2,1) .08s both, spin 2.4s linear infinite;
   }
   .link.club::after {
-    content: ""; position: absolute; inset: -2px; border-radius: 16px;
+    content: ""; position: absolute; inset: -3px; border-radius: 16px;
     pointer-events: none;
-    animation: halo 2.2s ease-out infinite;
+    box-shadow: 0 0 0 2px #B6FF6B, 0 0 14px 4px rgba(57,255,122,.9), 0 0 34px 10px rgba(6,199,85,.6);
+    animation: halo 1.3s ease-in-out infinite alternate;
   }
   @keyframes spin { to { --a: 360deg; } }
-  @keyframes halo {
-    0%   { box-shadow: 0 0 0 0 rgba(6,199,85,.45); }
-    100% { box-shadow: 0 0 0 14px rgba(6,199,85,0); }
-  }
-  .link.club .icon { background: var(--club); color: #fff; }
-  .link.club .arrow { color: var(--club); }
-  .link.club .badge { background: var(--club); }
+  @keyframes halo { from { opacity: .12; } to { opacity: 1; } }
+  .nb { display: inline-block; }
+  .link.club { padding: 22px 18px; color: #fff; box-shadow: 0 8px 26px rgba(6,199,85,.38); }
+  .link.club .title { font-size: 19px; font-weight: 700; }
+  .link.club .sub { color: #fff; font-size: 14px; }
+  .link.club .icon { width: 48px; height: 48px; border-radius: 14px; background: #fff; color: #058A3C; }
+  .link.club .icon svg { width: 27px; height: 27px; }
+  .link.club .arrow { color: #fff; }
+  .link.club .arrow svg { width: 22px; height: 22px; animation: nudge 1.6s ease-in-out infinite; }
+  .link.club .badge { background: #FFE34D; color: #16181D; }
 
   .badge {
     display: inline-block; margin-left: 6px; padding: 1px 7px;
     font-size: 11px; font-weight: 600; border-radius: 999px;
     background: var(--flame); color: #fff; vertical-align: 2px;
   }
+
+
+  /* Velio 活動：一張卡、三個連結 */
+  .event { background: #16181D; color: #fff; border: 1px solid #2B2E35; border-radius: 20px; padding: 16px 16px 6px; box-shadow: var(--shadow); }
+  .event-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+  .event-head b { font-size: 17px; }
+  .event-head span { font-size: 12px; color: rgba(255,255,255,.66); }
+  .event a { display: flex; align-items: center; gap: 12px; min-height: 58px; color: #fff; text-decoration: none; font-size: 16px; font-weight: 600; border-top: 1px solid #2B2E35; }
+  .event a:focus-visible { outline: 2px solid var(--orange-1); outline-offset: 2px; }
+  .event i { flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-size: 15px; font-weight: 700; background: linear-gradient(135deg, var(--orange-1), var(--orange-2)); color: #16181D; }
+  .event a span { flex: 1; min-width: 0; font-size: 15px; }
+  .event u { text-decoration: none; white-space: nowrap; }
+  .event small { font-size: 13px; font-weight: 400; color: rgba(255,255,255,.72); }
+  .link.calc .icon { background: var(--up); color: #fff; }
+  .link.calc .arrow { color: var(--up); }
+  .event svg { flex: none; width: 18px; height: 18px; color: var(--orange-1); }
 
   .link.disabled { opacity: .5; pointer-events: none; box-shadow: none; }
 
@@ -264,13 +285,27 @@
   </section>
 
   <div class="links">
-    <a class="link feature" href="https://www.pionex.com/zh-TW/activities/universe/activity-CardRewards202607?referral=ayu168" target="_blank" rel="noopener">
+    <!-- Velio 活動：data-end 到期後該列自動隱藏，全部到期整張卡隱藏 -->
+    <section class="event" id="event">
+      <div class="event-head"><b>Velio 活動</b><span>合作推廣</span></div>
+      <a href="https://app.velio.xyz/join/RY777" data-end="2027-01-04T13:30:00+08:00" target="_blank" rel="noopener sponsored"><i>1</i><span>註冊 Velio<small>（只需要一分鐘）</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+      <a href="https://app.velio.xyz/activities/galaxy/TWNewUsers2" data-end="2027-01-01T20:00:00+08:00" target="_blank" rel="noopener sponsored"><i>2</i><span>新舊戶領 $50 美金的交易金</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+      <a href="https://app.velio.xyz/activities/galaxy/TWS1221?referral=RY777" data-end="2027-01-04T13:30:00+08:00" target="_blank" rel="noopener sponsored"><i>3</i><span>新舊戶領 $100 美金的 <u>00406A 倉位</u></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+    </section>
+    <script>
+      document.querySelectorAll('#event a').forEach(a => { if (Date.now() > new Date(a.dataset.end)) a.remove(); });
+      document.querySelectorAll('#event i').forEach((n, k) => n.textContent = k + 1);
+      if (!document.querySelector('#event a')) document.getElementById('event').remove();
+    </script>
+
+    <!-- 00406A 配息試算 -->
+    <a class="link calc" href="00406a/">
       <span class="icon">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6.5 15h4"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 7h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16.5h.01M12 16.5h.01M15.5 16.5h.01"/></svg>
       </span>
       <span class="text">
-        <span class="title">派卡註冊<span class="badge">推薦</span></span><br>
-        <span class="sub">看電影買一送一</span>
+        <span class="title">月存 3000，一年領多少？</span><br>
+        <span class="sub">00406A 配息試算表</span>
       </span>
       <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
     </a>
@@ -282,7 +317,18 @@
       </span>
       <span class="text">
         <span class="title">阿育免費交流群<span class="badge">免費</span></span><br>
-        <span class="sub">LINE 社群・派卡・美股・加密貨幣</span>
+        <span class="sub">LINE討論群～<span class="nb">美股、台股、加密貨幣、派卡</span></span>
+      </span>
+      <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+    </a>
+
+    <a class="link feature" href="https://www.pionex.com/zh-TW/activities/universe/activity-CardRewards202607?referral=ayu168" target="_blank" rel="noopener">
+      <span class="icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6.5 15h4"/></svg>
+      </span>
+      <span class="text">
+        <span class="title">派卡註冊<span class="badge">推薦</span></span><br>
+        <span class="sub">看電影買一送一</span>
       </span>
       <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
     </a>
