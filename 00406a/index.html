@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>00406A 配息試算</title>
+<meta name="claude:search" content="台股主動式 ETF 00406A（主動中信台灣收益）的配息試算網站。輸入每月定期定額金額，算出第一年大概能領多少配息、每月配息怎麼變多；輸入持有張數，算出每月和每年配息。下方有 00406A 介紹、配息紀錄和買前檢查清單，白底紅色報紙風格。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10191e);--ink:light-dark(#121212,#eef1f2);--mute:light-dark(#5a6268,#9fb0b8);--red:light-dark(#e3120b,#ff5a4e);--slate:light-dark(#2e6f8e,#7fb6d1);--panel:light-dark(#e3ecf0,#18262d);--rule:light-dark(#d4dde1,#2a3b43);--field:light-dark(#fff,#0c1418)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+h1,h2{font-family:"Noto Serif TC","PMingLiU",serif;font-weight:900;line-height:1.1;margin:0}
+h1{font-size:clamp(32px,5.4vw,52px)}
+h2{font-size:clamp(26px,3.6vw,38px);margin-bottom:18px}
+h3{font-size:18px;margin:0 0 6px}
+p{margin:0 0 12px;max-width:68ch}
+.tab{display:inline-block;background:var(--red);color:#fff;font-weight:700;padding:4px 12px;margin-bottom:16px;font-size:15px}
+.lead{color:var(--mute);font-size:17px;margin-top:12px}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,48px);margin-top:28px;align-items:start}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
+label{display:block;font-weight:700;font-size:15px;margin:16px 0 6px}
+label small{font-weight:400;color:var(--mute)}
+input{width:100%;font:inherit;font-size:20px;font-weight:700;padding:10px 12px;min-height:48px;border:2px solid var(--rule);background:var(--field);color:var(--ink);border-radius:0}
+input:focus{outline:3px solid var(--slate);outline-offset:1px;border-color:var(--slate)}
+.pre{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.pre button{font:inherit;font-size:15px;min-height:44px;padding:0 14px;border:1px solid var(--rule);background:var(--panel);color:var(--ink);cursor:pointer}
+.pre button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pre button:focus-visible{outline:3px solid var(--slate);outline-offset:2px}
+.big{border-top:4px solid var(--ink);padding-top:14px}
+.big .k{font-size:15px;color:var(--mute)}
+.big .v{font-family:"Noto Serif TC",serif;font-weight:900;font-size:clamp(44px,8vw,76px);line-height:1;color:var(--red);margin:6px 0 10px}
+.big .v span{font-size:.4em;color:var(--ink);margin-left:6px}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-block:1px solid var(--rule);margin:16px 0}
+.trio div{padding:12px 12px 12px 0}
+.trio div+div{border-left:1px solid var(--rule);padding-left:12px}
+.trio b{display:block;font-size:clamp(20px,3vw,26px);font-weight:700}
+.trio small{color:var(--mute);font-size:13px}
+@media(max-width:460px){.trio{grid-template-columns:minmax(0,1fr)}.trio div+div{border-left:0;border-top:1px solid var(--rule);padding-left:0}}
+.chart{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;align-items:end;height:170px;margin-top:8px}
+.chart div{background:var(--slate);position:relative}
+.chart div:last-child{background:var(--red)}
+.ax{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;font-size:13px;color:var(--mute);text-align:center;margin-top:4px}
+.cap{font-size:13px;color:var(--mute);margin-top:10px}
+.pl{background:var(--panel);padding:14px 16px;margin-top:16px}
+.pl b{font-size:22px}
+.neg{color:var(--slate)}.pos{color:var(--red)}
+.gray{background:var(--panel)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+.facts{list-style:none;padding:0;margin:0}
+.facts li{padding:10px 0;border-bottom:1px solid var(--rule)}
+.facts b{display:inline-block;min-width:6.5em}
+.drop{font-family:"Noto Serif TC",serif;font-weight:900;font-size:clamp(40px,7vw,64px);color:var(--red);line-height:1}
+.hist{list-style:none;padding:0;margin:0}
+.hist li{display:grid;grid-template-columns:4.5em minmax(0,1fr) 4.5em;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--rule)}
+.hist i{display:block;height:14px;background:var(--slate)}
+.hist li.est i{background:repeating-linear-gradient(90deg,var(--slate) 0 6px,transparent 6px 10px)}
+.hist small{display:block;color:var(--mute);font-size:13px}
+.hist em{font-style:normal;font-weight:700;text-align:right}
+.checks{counter-reset:c;list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:0 32px}
+.checks li{counter-increment:c;padding:14px 0 14px 46px;position:relative;border-top:1px solid var(--rule)}
+.checks li::before{content:counter(c);position:absolute;left:0;top:12px;width:32px;height:32px;border-radius:50%;background:var(--red);color:#fff;font-weight:700;display:grid;place-items:center}
+.end{border-top:4px solid var(--ink);font-size:14px;color:var(--mute)}
+.end a{color:var(--slate);overflow-wrap:anywhere}
+.end ul{padding-left:18px;margin:8px 0 0}
+</style>
+</head>
+<body>
+
+<header class="band">
+ <div class="wrap">
+  <span class="tab">阿育整理｜00406A</span>
+  <h1>月存 3000 買 00406A，第一年大概領多少？</h1>
+  <p class="lead">改金額、改股價，立刻算出配息。先看懂再決定，不要只看配息數字就買。</p>
+
+  <div class="hero">
+   <form id="f1" autocomplete="off">
+    <label for="amt">每月投入（元）</label>
+    <input id="amt" type="number" inputmode="numeric" min="100" step="100" value="3000">
+    <div class="pre" data-for="amt">
+     <button type="button" data-v="3000">3,000</button>
+     <button type="button" data-v="5000">5,000</button>
+     <button type="button" data-v="10000">10,000</button>
+    </div>
+    <label for="price">買進股價（元）<small>預設 2026/12/22 收盤</small></label>
+    <input id="price" type="number" inputmode="decimal" min="0.5" step="0.01" value="6.20">
+    <label for="div">每單位配息（元）<small>近 4 期都是 0.138</small></label>
+    <input id="div" type="number" inputmode="decimal" min="0" step="0.001" value="0.138">
+    <label for="endp">一年後股價（元）<small>拿來看含息損益</small></label>
+    <input id="endp" type="number" inputmode="decimal" min="0" step="0.01" value="6.20">
+    <div class="pre" data-for="endp" data-rel="1">
+     <button type="button" data-v="0.8">跌 20%</button>
+     <button type="button" data-v="1">不變</button>
+     <button type="button" data-v="1.1">漲 10%</button>
+    </div>
+   </form>
+
+   <section aria-live="polite">
+    <div class="big">
+     <div class="k">第一年累計配息，約</div>
+     <div class="v" id="yr">0<span>元</span></div>
+    </div>
+    <div class="trio">
+     <div><b id="sh">0 股</b><small>每月買到（零股）</small></div>
+     <div><b id="m12">0 元</b><small>第 12 個月領</small></div>
+     <div><b id="next">0 元</b><small>存滿一年後，一年約領</small></div>
+    </div>
+    <div class="chart" id="chart" role="img" aria-label="每月配息逐月增加的長條圖"></div>
+    <div class="ax"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span></div>
+    <div class="cap">每月領到的配息（第 1～12 個月）。股數越存越多，配息跟著變多。</div>
+    <div class="pl">一年共投入 <b id="cost">0</b> 元，加上配息後的含息損益 <b id="pnl">0</b> 元</div>
+    <p class="cap">假設每月在除息前買進零股，手續費 0.1425%（最低 1 元），每期配息不變、不再投入；沒算賣出的證交稅和手續費。</p>
+   </section>
+  </div>
+ </div>
+</header>
+
+<section class="band gray">
+ <div class="wrap two">
+  <div>
+   <h2>已經有幾張？算一個月領多少</h2>
+   <form id="f2" autocomplete="off">
+    <label for="lots">持有張數（1 張 = 1,000 股）</label>
+    <input id="lots" type="number" inputmode="numeric" min="0" step="1" value="50">
+    <div class="pre" data-for="lots">
+     <button type="button" data-v="1">1 張</button>
+     <button type="button" data-v="10">10 張</button>
+     <button type="button" data-v="50">50 張</button>
+     <button type="button" data-v="100">100 張</button>
+    </div>
+   </form>
+  </div>
+  <div aria-live="polite">
+   <div class="big">
+    <div class="k">每個月約領</div>
+    <div class="v" id="lm">0<span>元</span></div>
+   </div>
+   <div class="trio">
+    <div><b id="ly">0 元</b><small>一年 12 期約領</small></div>
+    <div><b id="lc">0 元</b><small>用上方股價買進要花</small></div>
+    <div><b id="lp">0 元</b><small>每張每月配息</small></div>
+   </div>
+   <p class="cap" id="nhi"></p>
+  </div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap two">
+  <div>
+   <h2>00406A 是什麼</h2>
+   <ul class="facts">
+    <li><b>全名</b>中國信託台灣收益成長主動式 ETF，簡稱「主動中信台灣收益」</li>
+    <li><b>掛牌</b>2026/6/11，發行價 10 元，每月配息</li>
+    <li><b>怎麼運作</b>經理人自己挑台股，再賣出台指買權收權利金（掩護性買權）。近期配息主要來自權利金</li>
+    <li><b>代價</b>大盤急漲時，賣出的買權會吃掉一部分漲幅</li>
+    <li><b>費用</b>經理費每年 0.75%＋保管費 0.035%，風險等級 RR4</li>
+    <li><b>持股</b>56 檔，前十大約占 48.6%，台積電約 9.55% 居首，前十大都是電子相關（2026/11/27）</li>
+   </ul>
+  </div>
+  <div>
+   <h2>配息紀錄（每單位）</h2>
+   <ul class="hist" id="hist"></ul>
+   <p class="cap">第 6 期是 12/15 公布的預估值，最後買進日 2026/12/31。配息不保證，之後可能調降或不配。</p>
+   <div class="pl">
+    <div class="drop">−3.80 元</div>
+    掛牌半年，股價從 10 元跌到 6.20 元（12/22）；同期配息合計 0.68 元。高配息不等於賺錢，要看含息總報酬。
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band gray">
+ <div class="wrap">
+  <h2>買之前，先看這 5 件事</h2>
+  <ol class="checks">
+   <li><h3>配息從哪來</h3>主要靠賣買權的權利金，不是公司穩定賺錢分給你。</li>
+   <li><h3>價格有沒有跌</h3>配息再多，股價跌下去一樣會賠。淨值已經跌破 10 元發行價。</li>
+   <li><h3>持股集中</h3>前十大全是電子股，電子股一跌，它也跟著跌。</li>
+   <li><h3>費用比較高</h3>每年約 0.785%，主動式 ETF 通常比被動式貴。</li>
+   <li><h3>你自己的狀況</h3>這筆錢短期會不會用到？跌 20% 睡得著嗎？退休不要只押一檔。</li>
+  </ol>
+ </div>
+</section>
+
+<footer class="band end">
+ <div class="wrap">
+  <p><b>本內容為個人分享，非投資建議。</b>投資有風險，配息不保證，試算結果只是估計，請自行評估。股價資料截至 2026/12/22 收盤。</p>
+  資料來源：
+  <ul>
+   <li><a href="https://www.managertoday.com.tw/articles/view/73122">經理人：00406A 配息 0.138 元、12/2 除息</a></li>
+   <li><a href="https://udn.com/news/story/123006/9943162">聯合新聞網：00406A 預估再配 0.138 元</a></li>
+   <li><a href="https://www.businesstoday.com.tw/article/category/183013/post/202612160037/">今周刊：00406A 股價與配息</a></li>
+   <li><a href="https://tw.stock.yahoo.com/quote/00406A.TW">Yahoo 股市：00406A 行情</a></li>
+  </ul>
+ </div>
+</footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const n=x=>Math.round(x).toLocaleString('zh-TW');
+const num=i=>{const v=parseFloat($(i).value);return isFinite(v)&&v>0?v:0};
+const fee=v=>v>0?Math.max(1,Math.floor(v*0.001425)):0;
+const hist=[["第1期",0.128,"7/31 除息","8/26 發放"],["第2期",0.138,"9/2 除息","9/30 發放"],["第3期",0.138,"10/5 除息","11/2 發放"],["第4期",0.138,"11/3 除息","11/27 發放"],["第5期",0.138,"12/2 除息","12/29 發放"],["第6期",0.138,"1/4 除息","1/28 發放","est"]];
+$('hist').innerHTML=hist.map(h=>`<li class="${h[4]||''}"><span>${h[0]}${h[4]?'<small>預估</small>':''}</span><span><i style="width:${h[1]/0.15*100}%"></i><small>${h[2]}・${h[3]}</small></span><em>${h[1].toFixed(3)}</em></li>`).join('');
+
+function calc(){
+ const amt=num('amt'),p=num('price'),d=parseFloat($('div').value)||0,q=parseFloat($('endp').value)||0;
+ let s=p?Math.floor(amt/(p*1.001425)):0;
+ while(s>0&&s*p+fee(s*p)>amt)s--;
+ const months=Array.from({length:12},(_,k)=>(k+1)*s*d);
+ const yr=months.reduce((a,b)=>a+b,0);
+ const spent=12*(s*p+fee(s*p));
+ const pnl=12*s*q+yr-spent;
+ $('yr').innerHTML=n(yr)+'<span>元</span>';
+ $('sh').textContent=s.toLocaleString('zh-TW')+' 股';
+ $('m12').textContent=n(months[11])+' 元';
+ $('next').textContent=n(12*s*d*12)+' 元';
+ $('cost').textContent=n(spent);
+ $('pnl').textContent=(pnl>=0?'+':'−')+n(Math.abs(pnl));
+ $('pnl').className=pnl>=0?'pos':'neg';
+ const mx=months[11]||1;
+ $('chart').innerHTML=months.map((m,k)=>`<div style="height:${Math.max(2,m/mx*100)}%" title="第${k+1}個月 約${n(m)}元"></div>`).join('');
+ const lots=Math.max(0,Math.floor(parseFloat($('lots').value)||0)),u=lots*1000,lm=u*d,v=u*p;
+ $('lm').innerHTML=n(lm)+'<span>元</span>';
+ $('ly').textContent=n(lm*12)+' 元';
+ $('lc').textContent=n(v+(v?Math.max(20,Math.floor(v*0.001425)):0))+' 元';
+ $('lp').textContent=n(1000*d)+' 元';
+ $('nhi').textContent=lm>=20000?'單次配息超過 2 萬元，可能要扣 2.11% 二代健保補充保費。媒體報導 00406A 近期配息來自權利金、不用扣，實際以發放通知為準。':'單次配息未滿 2 萬元，不會被扣二代健保補充保費。';
+ document.querySelectorAll('.pre').forEach(g=>{const t=$(g.dataset.for),rel=g.dataset.rel;g.querySelectorAll('button').forEach(b=>{const want=rel?Math.round(p*b.dataset.v*100)/100:+b.dataset.v;b.setAttribute('aria-pressed',Math.abs(parseFloat(t.value)-want)<0.005)})});
+}
+document.querySelectorAll('.pre').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const t=$(g.dataset.for);let v=+b.dataset.v;if(g.dataset.rel)v=Math.round(num('price')*v*100)/100;t.value=g.dataset.rel?v.toFixed(2):v;t.dispatchEvent(new Event('input',{bubbles:true}))}));
+let lastP=num('price');
+$('price').addEventListener('input',()=>{const p=num('price');if(Math.abs(parseFloat($('endp').value)-lastP)<0.005&&p)$('endp').value=p.toFixed(2);lastP=p});
+document.addEventListener('input',calc);
+document.querySelectorAll('form').forEach(f=>f.addEventListener('submit',e=>e.preventDefault()));
+calc();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
