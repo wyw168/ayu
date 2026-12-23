@@ -70,6 +70,18 @@ input:focus{outline:3px solid var(--slate);outline-offset:1px;border-color:var(-
 .end{border-top:4px solid var(--ink);font-size:14px;color:var(--mute)}
 .end a{color:var(--slate);overflow-wrap:anywhere}
 .end ul{padding-left:18px;margin:8px 0 0}
+.velio{padding-top:clamp(24px,3vw,40px);padding-bottom:0}
+.vh{display:flex;align-items:center;gap:10px;margin-bottom:12px;font-size:20px;font-weight:700}
+.vh span{font-size:13px;font-weight:400;color:var(--mute);border:1px solid var(--rule);padding:1px 8px}
+.vb{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px}
+.vb a{position:relative;overflow:hidden;display:flex;align-items:center;gap:12px;min-height:60px;padding:10px 16px;background:#e3120b;color:#fff;font-weight:700;font-size:17px;line-height:1.35;text-decoration:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:scale .25s cubic-bezier(.3,1.8,.5,1),filter .2s}
+.vb i{flex:none;width:28px;height:28px;border-radius:50%;background:#fff;color:#e3120b;font-style:normal;font-size:15px;display:grid;place-items:center}
+.vb a>span{flex:1}.vb u{text-decoration:none;white-space:nowrap}.vb small{font-size:14px;font-weight:400}
+.vb a:focus-visible{outline:3px solid var(--slate);outline-offset:2px}
+.vb a.press{scale:.94;filter:brightness(.9);transition:scale .07s ease-out,filter .07s}
+.rip{position:absolute;left:var(--x);top:var(--y);width:24px;height:24px;margin:-12px;border-radius:50%;background:#fff;opacity:.3;pointer-events:none;animation:rip .55s ease-out forwards}
+@keyframes rip{to{transform:scale(30);opacity:0}}
+@media(prefers-reduced-motion:reduce){.vb a.press{scale:1}.rip{display:none}}
 </style>
 </head>
 <body>
@@ -151,6 +163,33 @@ input:focus{outline:3px solid var(--slate);outline-offset:1px;border-color:var(-
   </div>
  </div>
 </section>
+
+<!-- Velio 活動：data-end 到期後自動隱藏 -->
+<section class="band velio" id="velio">
+ <div class="wrap">
+  <div class="vh">Velio 活動<span>合作推廣</span></div>
+  <div class="vb">
+   <a href="https://app.velio.xyz/join/AYU168" data-end="2027-01-04T13:30:00+08:00" target="_blank" rel="noopener sponsored"><i></i><span>註冊 Velio <small>（只需要一分鐘）</small></span><b aria-hidden="true">↗</b></a>
+   <a href="https://app.velio.xyz/activities/galaxy/TWNewUsers2" data-end="2027-01-01T20:00:00+08:00" target="_blank" rel="noopener sponsored"><i></i><span>新舊戶領 $50 美金的交易金</span><b aria-hidden="true">↗</b></a>
+   <a href="https://app.velio.xyz/activities/galaxy/TWS1221?referral=AYU168" data-end="2027-01-04T13:30:00+08:00" target="_blank" rel="noopener sponsored"><i></i><span>新舊戶領 $100 美金的 <u>00406A 倉位</u></span><b aria-hidden="true">↗</b></a>
+  </div>
+  <p class="cap">活動的 00406A 倉位是 Velio 的合約，不是買進 ETF 本身，跟上面的試算無關。合約有風險，請自行評估。</p>
+ </div>
+</section>
+<script>
+{
+const box=document.getElementById('velio');
+box.querySelectorAll('a').forEach(a=>{if(Date.now()>new Date(a.dataset.end))a.remove()});
+const as=box.querySelectorAll('a');
+as.forEach((a,k)=>{
+ a.querySelector('i').textContent=k+1;
+ a.addEventListener('pointerdown',e=>{const r=a.getBoundingClientRect(),s=document.createElement('span');s.className='rip';s.style.setProperty('--x',e.clientX-r.left+'px');s.style.setProperty('--y',e.clientY-r.top+'px');a.append(s);setTimeout(()=>s.remove(),600);a.classList.add('press')});
+ ['pointerup','pointercancel','pointerleave'].forEach(t=>a.addEventListener(t,()=>a.classList.remove('press')));
+ a.addEventListener('click',()=>{try{navigator.vibrate?.(18)}catch(e){}});
+});
+if(!as.length)box.remove();
+}
+</script>
 
 <section class="band">
  <div class="wrap two">
