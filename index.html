@@ -237,7 +237,10 @@
   /* Velio 活動：一張卡、三個連結 */
   .event { background: #16181D; color: #fff; border: 1px solid #2B2E35; border-radius: 20px; padding: 16px 16px 6px; box-shadow: var(--shadow); }
   .event-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+  .event-head { flex-wrap: wrap; gap: 2px 8px; }
   .event-head b { font-size: 17px; }
+  .event-head em { flex: 1 0 auto; font-style: normal; font-size: 13px; font-weight: 700; color: #FFC94D; }
+  @media (max-width: 374px) { .event-head em { order: 1; flex-basis: 100%; } }
   .event-head span { font-size: 12px; color: rgba(255,255,255,.66); }
   .event a { display: flex; align-items: center; gap: 12px; min-height: 58px; color: #fff; text-decoration: none; font-size: 16px; font-weight: 600; border-top: 1px solid #2B2E35; }
   .event a:focus-visible { outline: 2px solid var(--orange-1); outline-offset: 2px; }
@@ -304,7 +307,7 @@
     <!-- Velio 活動：data-end 到期後該列自動隱藏，全部到期整張卡隱藏 -->
     <section class="event" id="event">
       <a class="gift" href="https://app.velio.xyz/join/AYU168" data-end="2027-01-04T13:30:00+08:00" target="_blank" rel="noopener sponsored"><span class="gb" aria-hidden="true">🎁</span><strong>新手禮包點這裡！</strong><span class="gh" aria-hidden="true">👈</span></a>
-      <div class="event-head"><b>Velio 活動</b><span>合作推廣</span></div>
+      <div class="event-head"><b>Velio 活動</b><em>註冊完可以依序報名領取！</em><span>合作推廣</span></div>
       <a href="https://app.velio.xyz/join/AYU168" data-end="2027-01-04T13:30:00+08:00" target="_blank" rel="noopener sponsored"><i>1</i><span>註冊 Velio<small>（只需要一分鐘）</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
       <a href="https://app.velio.xyz/activities/galaxy/TWNewUsers2" data-end="2027-01-01T20:00:00+08:00" target="_blank" rel="noopener sponsored"><i>2</i><span>新舊戶領 $50 美金的交易金</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
       <a href="https://app.velio.xyz/activities/galaxy/TWS1221?referral=AYU168" data-end="2027-01-04T13:30:00+08:00" target="_blank" rel="noopener sponsored"><i>3</i><span>新舊戶領 $100 美金的 <u>00406A 倉位</u></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
